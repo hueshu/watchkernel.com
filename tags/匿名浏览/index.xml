@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>匿名浏览 on 安全前沿</title><link>https://watchkernel.com/tags/%E5%8C%BF%E5%90%8D%E6%B5%8F%E8%A7%88/</link><description>Recent content in 匿名浏览 on 安全前沿</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 25 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://watchkernel.com/tags/%E5%8C%BF%E5%90%8D%E6%B5%8F%E8%A7%88/index.xml" rel="self" type="application/rss+xml"/><item><title>保护在线隐私的完整指南：从浏览器到服务器</title><link>https://watchkernel.com/posts/zaixian-yinsi-baohu/</link><pubDate>Sun, 25 Jan 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/zaixian-yinsi-baohu/</guid><description>&lt;h2 id="你的在线隐私正在被侵蚀"&gt;你的在线隐私正在被侵蚀&lt;/h2&gt;
+&lt;p&gt;每天你在互联网上留下的数字足迹远比你想象的多。根据Mozilla的研究，平均每个网页包含超过20个追踪器。Google、Meta等科技巨头通过广告网络追踪你在数百万个网站上的行为。你的浏览历史、搜索记录、位置信息、购物偏好都被收集和分析，形成一个精确的数字画像。&lt;/p&gt;
+&lt;p&gt;2024年，多个国家相继加强了数据保护立法，但法律的保护速度远远跟不上数据收集的步伐。保护在线隐私最终还是需要自己动手。&lt;/p&gt;
+&lt;h2 id="隐私保护的多层架构"&gt;隐私保护的多层架构&lt;/h2&gt;
+&lt;h3 id="保护层级总览"&gt;保护层级总览&lt;/h3&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;层级&lt;/th&gt;
+ &lt;th&gt;保护对象&lt;/th&gt;
+ &lt;th&gt;关键工具&lt;/th&gt;
+ &lt;th&gt;难度&lt;/th&gt;
+ &lt;th&gt;效果&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;浏览器层&lt;/td&gt;
+ &lt;td&gt;浏览行为&lt;/td&gt;
+ &lt;td&gt;隐私浏览器/插件&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;网络层&lt;/td&gt;
+ &lt;td&gt;网络流量&lt;/td&gt;
+ &lt;td&gt;VPN/Tor&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;DNS层&lt;/td&gt;
+ &lt;td&gt;DNS查询&lt;/td&gt;
+ &lt;td&gt;DoH/DoT&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;通信层&lt;/td&gt;
+ &lt;td&gt;聊天/邮件&lt;/td&gt;
+ &lt;td&gt;端对端加密&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;系统层&lt;/td&gt;
+ &lt;td&gt;设备数据&lt;/td&gt;
+ &lt;td&gt;加密/权限管理&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;服务器层&lt;/td&gt;
+ &lt;td&gt;自托管数据&lt;/td&gt;
+ &lt;td&gt;自建服务&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="浏览器层抵御追踪"&gt;浏览器层：抵御追踪&lt;/h2&gt;
+&lt;h3 id="浏览器选择"&gt;浏览器选择&lt;/h3&gt;
+&lt;p&gt;Firefox是目前隐私保护最好的主流浏览器。Brave是另一个优秀的选择。关于详细的浏览器隐私配置，可以参考我们的&lt;a href="https://watchkernel.com/posts/liulanqi-yinsi-shezhi/"&gt;浏览器隐私设置指南&lt;/a&gt;。&lt;/p&gt;
+&lt;h3 id="必装隐私插件"&gt;必装隐私插件&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;推荐安装的浏览器扩展：
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;1. uBlock Origin — 广告和追踪器拦截（最重要）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;2. Privacy Badger — EFF开发的自动追踪器学习和拦截
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;3. HTTPS Everywhere — 强制使用HTTPS连接
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;4. Cookie AutoDelete — 自动清理Cookie
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;5. Decentraleyes — 防止CDN追踪
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="firefox高级隐私配置"&gt;Firefox高级隐私配置&lt;/h3&gt;
+&lt;p&gt;在Firefox中访问&lt;code&gt;about:config&lt;/code&gt;，修改以下设置：&lt;/p&gt;</description></item></channel></rss>

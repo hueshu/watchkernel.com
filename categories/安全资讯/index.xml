@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>安全资讯 on 安全前沿</title><link>https://watchkernel.com/categories/%E5%AE%89%E5%85%A8%E8%B5%84%E8%AE%AF/</link><description>Recent content in 安全资讯 on 安全前沿</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 17 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://watchkernel.com/categories/%E5%AE%89%E5%85%A8%E8%B5%84%E8%AE%AF/index.xml" rel="self" type="application/rss+xml"/><item><title>无线网络安全：WiFi防蹭网与安全配置</title><link>https://watchkernel.com/posts/wuxian-wangluo-anquan/</link><pubDate>Tue, 17 Feb 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/wuxian-wangluo-anquan/</guid><description>&lt;h2 id="wifi安全为何重要"&gt;WiFi安全为何重要&lt;/h2&gt;
+&lt;p&gt;无线网络已经成为我们日常生活中不可或缺的基础设施。然而，WiFi的便利性也带来了安全隐患。与有线网络不同，无线信号可以穿越墙壁被周围的任何设备接收。一个不安全的WiFi网络就像一扇敞开的门，任何人都可以窥探你的网络活动。&lt;/p&gt;
+&lt;p&gt;Kaspersky的研究显示，全球约25%的WiFi热点没有使用任何加密，而使用过时WEP加密的网络仍有约6%。&lt;/p&gt;
+&lt;h2 id="wifi加密协议演进"&gt;WiFi加密协议演进&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;协议&lt;/th&gt;
+ &lt;th&gt;发布年份&lt;/th&gt;
+ &lt;th&gt;加密方式&lt;/th&gt;
+ &lt;th&gt;安全性&lt;/th&gt;
+ &lt;th&gt;当前状态&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WEP&lt;/td&gt;
+ &lt;td&gt;1997&lt;/td&gt;
+ &lt;td&gt;RC4&lt;/td&gt;
+ &lt;td&gt;极弱&lt;/td&gt;
+ &lt;td&gt;已淘汰&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA&lt;/td&gt;
+ &lt;td&gt;2003&lt;/td&gt;
+ &lt;td&gt;TKIP&lt;/td&gt;
+ &lt;td&gt;弱&lt;/td&gt;
+ &lt;td&gt;不推荐&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA2-Personal&lt;/td&gt;
+ &lt;td&gt;2004&lt;/td&gt;
+ &lt;td&gt;AES-CCMP&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;可接受&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA2-Enterprise&lt;/td&gt;
+ &lt;td&gt;2004&lt;/td&gt;
+ &lt;td&gt;AES-CCMP+802.1X&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;推荐&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA3-Personal&lt;/td&gt;
+ &lt;td&gt;2018&lt;/td&gt;
+ &lt;td&gt;SAE+AES-GCMP&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;强烈推荐&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA3-Enterprise&lt;/td&gt;
+ &lt;td&gt;2018&lt;/td&gt;
+ &lt;td&gt;192位加密套件&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;企业推荐&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;WPA3引入了SAE（Simultaneous Authentication of Equals）握手机制，解决了WPA2容易遭受离线字典攻击的问题。如果你的路由器支持WPA3，强烈建议升级。&lt;/p&gt;
+&lt;h2 id="路由器安全配置"&gt;路由器安全配置&lt;/h2&gt;
+&lt;h3 id="基本安全设置"&gt;基本安全设置&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;路由器安全配置清单：
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;1. 更改默认管理密码
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 使用15个字符以上的强密码
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 不要使用admin/password等默认凭据
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;2. 更改默认SSID
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 不要使用包含路由器型号的名称
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 不要使用个人信息（如姓名、门牌号）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;3. 启用WPA3加密（如不支持则选WPA2-AES）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 绝对不要使用WEP或WPA-TKIP
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - WiFi密码至少20个字符
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;4. 更新固件
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 检查并安装最新固件
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 如支持，启用自动更新
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;5. 禁用WPS（WiFi Protected Setup）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - WPS存在已知的暴力破解漏洞
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;6. 禁用远程管理
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 仅允许通过LAN管理路由器
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;7. 更改管理端口
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 将管理界面端口从80改为其他端口
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;8. 启用防火墙
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 路由器内置防火墙应保持启用状态
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="高级安全配置"&gt;高级安全配置&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;高级设置：
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;1. MAC地址过滤
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 虽然可以被绕过，但增加了一层门槛
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;2. 隐藏SSID
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 不广播网络名称（安全性有限但可减少被发现的概率）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;3. 分离访客网络
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 为访客创建独立的WiFi网络
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 限制访客网络的带宽和访问权限
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 隔离访客网络与主网络
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;4. 使用DNS过滤
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 设置路由器使用安全DNS（如1.1.1.3或9.9.9.9）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 过滤恶意域名和钓鱼网站
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;5. 启用日志记录
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 监控连接到网络的设备
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 定期检查异常连接
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="检测蹭网设备"&gt;检测蹭网设备&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 使用nmap扫描网络中的设备&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nmap -sn 192.168.1.0/24
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 使用arp-scan发现网络设备&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo arp-scan --localnet
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 输出格式化的设备列表&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo arp-scan --localnet | awk &lt;span style="color:#f1fa8c"&gt;&amp;#39;/[0-9a-f]{2}:/{print $1, $2, $3}&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="常见设备识别"&gt;常见设备识别&lt;/h3&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;MAC前缀&lt;/th&gt;
+ &lt;th&gt;厂商&lt;/th&gt;
+ &lt;th&gt;常见设备&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;00:50:56&lt;/td&gt;
+ &lt;td&gt;VMware&lt;/td&gt;
+ &lt;td&gt;虚拟机&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;B8:27:EB&lt;/td&gt;
+ &lt;td&gt;Raspberry Pi&lt;/td&gt;
+ &lt;td&gt;树莓派&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;AC:DE:48&lt;/td&gt;
+ &lt;td&gt;Apple&lt;/td&gt;
+ &lt;td&gt;iPhone/iPad&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;3C:5A:B4&lt;/td&gt;
+ &lt;td&gt;Google&lt;/td&gt;
+ &lt;td&gt;Pixel/Nest&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;FC:A1:83&lt;/td&gt;
+ &lt;td&gt;Amazon&lt;/td&gt;
+ &lt;td&gt;Echo/Kindle&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="公共wifi安全"&gt;公共WiFi安全&lt;/h2&gt;
+&lt;h3 id="公共wifi的风险"&gt;公共WiFi的风险&lt;/h3&gt;
+&lt;p&gt;公共WiFi（如咖啡店、机场）是中间人攻击的高发区域。攻击者可以：&lt;/p&gt;</description></item><item><title>AI带来的安全威胁：深度伪造与自动化攻击</title><link>https://watchkernel.com/posts/ai-anquan-weixie/</link><pubDate>Fri, 13 Feb 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/ai-anquan-weixie/</guid><description>&lt;h2 id="ai网络安全的双刃剑"&gt;AI：网络安全的双刃剑&lt;/h2&gt;
+&lt;p&gt;人工智能正在深刻改变网络安全格局。一方面，AI赋能的安全工具可以更快速地检测和响应威胁；另一方面，攻击者也在利用AI技术发起更精密、更难检测的攻击。World Economic Forum的《全球风险报告》将AI驱动的网络攻击列为2026年最需要关注的技术风险之一。&lt;/p&gt;
+&lt;p&gt;Darktrace的研究显示，AI生成的钓鱼邮件的成功率比人工编写的高出135%，而且生成速度快了数千倍。这意味着攻击者可以用极低的成本发起大规模的精准攻击。&lt;/p&gt;
+&lt;h2 id="ai驱动的主要安全威胁"&gt;AI驱动的主要安全威胁&lt;/h2&gt;
+&lt;h3 id="威胁概览"&gt;威胁概览&lt;/h3&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;威胁类型&lt;/th&gt;
+ &lt;th&gt;技术基础&lt;/th&gt;
+ &lt;th&gt;检测难度&lt;/th&gt;
+ &lt;th&gt;影响规模&lt;/th&gt;
+ &lt;th&gt;防御成熟度&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;深度伪造&lt;/td&gt;
+ &lt;td&gt;GAN/扩散模型&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;发展中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;AI钓鱼&lt;/td&gt;
+ &lt;td&gt;大语言模型&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;极大&lt;/td&gt;
+ &lt;td&gt;不足&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;自动化漏洞利用&lt;/td&gt;
+ &lt;td&gt;代码生成AI&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;AI恶意代码&lt;/td&gt;
+ &lt;td&gt;代码混淆AI&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;发展中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;对抗样本攻击&lt;/td&gt;
+ &lt;td&gt;对抗性ML&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;早期&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;AI辅助社工&lt;/td&gt;
+ &lt;td&gt;多模态AI&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;不足&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="深度伪造deepfake"&gt;深度伪造（Deepfake）&lt;/h2&gt;
+&lt;h3 id="真实案例"&gt;真实案例&lt;/h3&gt;
+&lt;p&gt;2024年2月，一家跨国公司的香港分部员工在一场视频会议中被AI深度伪造的&amp;quot;CFO&amp;quot;指示进行转账，最终被骗2560万美元。视频中出现了多位公司高管的面部和声音，全部由AI实时生成。&lt;/p&gt;
+&lt;p&gt;2025年，深度伪造技术的门槛持续降低，仅需3秒的语音样本就能生成逼真的语音克隆。&lt;/p&gt;
+&lt;h3 id="检测深度伪造"&gt;检测深度伪造&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 深度伪造检测的基本思路&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 注意：这只是概念示例，实际检测需要专业工具&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 检测方向：&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 1. 面部微表情不一致&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 2. 眨眼频率异常&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 3. 光照和阴影不匹配&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 4. 边缘伪影（特别是面部边缘）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 5. 音频频谱异常&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 推荐检测工具：&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# - Microsoft Video Authenticator&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# - Sensity AI（商业）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# - FakeCatcher（Intel）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# - DeepFake Detection（开源模型）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 实用的个人验证方法：&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;verification_steps &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;视频通话&amp;#34;&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;要求对方做随机动作（如转头、摸耳朵）&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;语音通话&amp;#34;&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;询问只有双方知道的信息&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;重要决策&amp;#34;&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;通过其他渠道二次确认&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;紧急请求&amp;#34;&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;不管多紧急，先独立核实&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="ai钓鱼攻击"&gt;AI钓鱼攻击&lt;/h2&gt;
+&lt;p&gt;大语言模型（LLM）使钓鱼邮件的质量发生了质变。AI生成的钓鱼邮件不仅语法完美，还能根据目标的社交媒体信息生成高度个性化的内容。&lt;/p&gt;</description></item><item><title>SQL注入攻击防御：Web安全开发实战</title><link>https://watchkernel.com/posts/sql-zhuru-fangyu/</link><pubDate>Tue, 03 Feb 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/sql-zhuru-fangyu/</guid><description>&lt;h2 id="sql注入最危险的web漏洞之一"&gt;SQL注入：最危险的Web漏洞之一&lt;/h2&gt;
+&lt;p&gt;SQL注入（SQLi）自OWASP Top 10诞生以来一直名列前茅。尽管防御方法已经非常成熟，但它仍然是最常被利用的Web安全漏洞之一。HackerOne的漏洞赏金报告显示，SQL注入漏洞的平均赏金高达3,000美元，严重的案例可达数万美元。&lt;/p&gt;
+&lt;p&gt;2024年，MOVEit Transfer的SQL注入漏洞（CVE-2023-34362）导致全球数千家组织的数据泄露。这个案例再次证明，SQL注入在今天仍然是一个严重的安全威胁。&lt;/p&gt;
+&lt;h2 id="sql注入的原理"&gt;SQL注入的原理&lt;/h2&gt;
+&lt;p&gt;SQL注入发生在应用程序将用户输入直接拼接到SQL查询中，使攻击者能够操纵数据库查询的逻辑。&lt;/p&gt;
+&lt;h3 id="一个经典的示例"&gt;一个经典的示例&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 危险的代码 - SQL注入漏洞&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;username &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; request&lt;span style="color:#ff79c6"&gt;.&lt;/span&gt;GET[&lt;span style="color:#f1fa8c"&gt;&amp;#39;username&amp;#39;&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;query &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;f&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;&amp;#34;SELECT * FROM users WHERE username = &amp;#39;&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;{&lt;/span&gt;username&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;&amp;#39;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cursor&lt;span style="color:#ff79c6"&gt;.&lt;/span&gt;execute(query)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;当攻击者输入 &lt;code&gt;' OR '1'='1&lt;/code&gt; 时，查询变成：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sql" data-lang="sql"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;SELECT&lt;/span&gt; &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt; &lt;span style="color:#ff79c6"&gt;FROM&lt;/span&gt; users &lt;span style="color:#ff79c6"&gt;WHERE&lt;/span&gt; username &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#39;&amp;#39;&lt;/span&gt; &lt;span style="color:#ff79c6"&gt;OR&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#39;1&amp;#39;&lt;/span&gt;&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;&amp;#39;1&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;这将返回所有用户记录，因为 &lt;code&gt;'1'='1'&lt;/code&gt; 永远为真。&lt;/p&gt;
+&lt;h2 id="sql注入类型"&gt;SQL注入类型&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;类型&lt;/th&gt;
+ &lt;th&gt;英文名&lt;/th&gt;
+ &lt;th&gt;特征&lt;/th&gt;
+ &lt;th&gt;危害&lt;/th&gt;
+ &lt;th&gt;检测难度&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;经典注入&lt;/td&gt;
+ &lt;td&gt;In-band SQLi&lt;/td&gt;
+ &lt;td&gt;直接回显结果&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;联合查询&lt;/td&gt;
+ &lt;td&gt;Union-based&lt;/td&gt;
+ &lt;td&gt;使用UNION拼接数据&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;报错注入&lt;/td&gt;
+ &lt;td&gt;Error-based&lt;/td&gt;
+ &lt;td&gt;利用错误信息&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;盲注&lt;/td&gt;
+ &lt;td&gt;Blind SQLi&lt;/td&gt;
+ &lt;td&gt;基于布尔/时间判断&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;带外注入&lt;/td&gt;
+ &lt;td&gt;Out-of-band&lt;/td&gt;
+ &lt;td&gt;通过其他渠道获取数据&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;二次注入&lt;/td&gt;
+ &lt;td&gt;Second-order&lt;/td&gt;
+ &lt;td&gt;存储后在其他查询中触发&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="防御方案"&gt;防御方案&lt;/h2&gt;
+&lt;h3 id="方案一参数化查询最推荐"&gt;方案一：参数化查询（最推荐）&lt;/h3&gt;
+&lt;p&gt;参数化查询（也叫预处理语句）是防御SQL注入最有效的方法。它将SQL结构和数据严格分离。&lt;/p&gt;</description></item><item><title>2026年网络安全趋势：AI驱动的新威胁与新防御</title><link>https://watchkernel.com/posts/wangluo-anquan-qushi-2026/</link><pubDate>Tue, 27 Jan 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/wangluo-anquan-qushi-2026/</guid><description>&lt;h2 id="2026年安全格局概览"&gt;2026年安全格局概览&lt;/h2&gt;
+&lt;p&gt;2026年，网络安全领域正经历前所未有的变革。AI技术的爆发式发展既赋能了防御者，也武装了攻击者。Gartner预测，到2026年底，超过60%的企业将在其安全运营中心（SOC）部署AI辅助工具，同时AI驱动的攻击也将占所有网络攻击的40%以上。&lt;/p&gt;
+&lt;p&gt;以下是我观察到的2026年最重要的网络安全趋势。&lt;/p&gt;
+&lt;h2 id="六大安全趋势"&gt;六大安全趋势&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;趋势&lt;/th&gt;
+ &lt;th&gt;影响范围&lt;/th&gt;
+ &lt;th&gt;成熟度&lt;/th&gt;
+ &lt;th&gt;紧迫性&lt;/th&gt;
+ &lt;th&gt;投资方向&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;AI攻防对抗&lt;/td&gt;
+ &lt;td&gt;全行业&lt;/td&gt;
+ &lt;td&gt;快速发展&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;AI安全工具&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;零信任架构&lt;/td&gt;
+ &lt;td&gt;企业&lt;/td&gt;
+ &lt;td&gt;逐步成熟&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;身份认证&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;量子安全迁移&lt;/td&gt;
+ &lt;td&gt;长期&lt;/td&gt;
+ &lt;td&gt;早期&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;后量子加密&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;供应链安全&lt;/td&gt;
+ &lt;td&gt;软件开发&lt;/td&gt;
+ &lt;td&gt;关注增长&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;SBOM/审计&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;云原生安全&lt;/td&gt;
+ &lt;td&gt;云环境&lt;/td&gt;
+ &lt;td&gt;成熟&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;CNAPP&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;隐私计算&lt;/td&gt;
+ &lt;td&gt;数据处理&lt;/td&gt;
+ &lt;td&gt;发展中&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;联邦学习&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="趋势一ai攻防对抗升级"&gt;趋势一：AI攻防对抗升级&lt;/h2&gt;
+&lt;h3 id="ai赋能的攻击"&gt;AI赋能的攻击&lt;/h3&gt;
+&lt;p&gt;2025年以来，AI已经被广泛用于以下攻击场景：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;智能钓鱼&lt;/strong&gt;：AI生成的钓鱼邮件通过率比传统钓鱼高出4倍&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;深度伪造&lt;/strong&gt;：实时语音和视频伪造用于&lt;a href="https://watchkernel.com/posts/shejiao-gongcheng-fangfan/"&gt;社会工程学攻击&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;自动化漏洞挖掘&lt;/strong&gt;：AI辅助的模糊测试大幅提高了零日漏洞发现速度&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;恶意代码变体生成&lt;/strong&gt;：AI可以自动生成绕过杀毒软件检测的恶意代码变体&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;关于AI安全威胁的深入分析，请参阅我们的&lt;a href="https://watchkernel.com/posts/ai-anquan-weixie/"&gt;AI带来的安全威胁&lt;/a&gt;专题。&lt;/p&gt;
+&lt;h3 id="ai赋能的防御"&gt;AI赋能的防御&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# AI安全运营中心（AI-SOC）典型架构&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;ai_soc_components&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;data_collection&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - network_traffic_analysis
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - endpoint_telemetry
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - cloud_audit_logs
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - threat_intelligence_feeds
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;ai_analysis_layer&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;anomaly_detection&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;基于行为基线的异常检测&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;threat_classification&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;自动化威胁分类和优先级排序&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;correlation_engine&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;跨数据源的安全事件关联&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;predictive_analytics&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;攻击预测和趋势分析&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;response_automation&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;auto_containment&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;自动隔离受感染主机&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;playbook_execution&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;自动执行应急响应剧本&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;ticket_creation&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;自动创建和分配工单&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;human_oversight&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;analyst_review&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;高风险告警人工审核&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;false_positive_feedback&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;误报反馈用于模型优化&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#ff79c6"&gt;strategic_decisions&lt;/span&gt;: &lt;span style="color:#f1fa8c"&gt;&amp;#34;重大事件决策需人工参与&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="趋势二零信任架构成为标配"&gt;趋势二：零信任架构成为标配&lt;/h2&gt;
+&lt;p&gt;&amp;ldquo;永不信任，始终验证&amp;quot;的零信任原则正在从概念走向落地。传统的基于边界的安全模型在云原生和远程办公时代已经不再有效。&lt;/p&gt;</description></item><item><title>社会工程学攻击防范：识别钓鱼邮件和诈骗</title><link>https://watchkernel.com/posts/shejiao-gongcheng-fangfan/</link><pubDate>Mon, 19 Jan 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/shejiao-gongcheng-fangfan/</guid><description>&lt;h2 id="最大的安全漏洞是人"&gt;最大的安全漏洞是人&lt;/h2&gt;
+&lt;p&gt;在所有网络安全威胁中，社会工程学攻击最为狡猾且难以防御。因为它攻击的不是系统漏洞，而是人性弱点——恐惧、贪婪、好奇心和信任。Verizon 2025年数据泄露调查报告显示，68%的成功入侵涉及人为因素，其中社会工程学攻击占据了主导地位。&lt;/p&gt;
+&lt;p&gt;2024年2月，一家跨国公司的财务部门员工在一场精心策划的深度伪造视频会议中被骗，向攻击者转账2560万美元。攻击者使用AI技术伪造了多位公司高管的面部和声音。这个案例充分说明，社会工程学攻击的技术水平和危害程度都在急剧升级。&lt;/p&gt;
+&lt;h2 id="社会工程学攻击的主要类型"&gt;社会工程学攻击的主要类型&lt;/h2&gt;
+&lt;h3 id="攻击类型与特征"&gt;攻击类型与特征&lt;/h3&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;攻击类型&lt;/th&gt;
+ &lt;th&gt;传播渠道&lt;/th&gt;
+ &lt;th&gt;技术门槛&lt;/th&gt;
+ &lt;th&gt;识别难度&lt;/th&gt;
+ &lt;th&gt;常见损失&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;钓鱼邮件&lt;/td&gt;
+ &lt;td&gt;电子邮件&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;凭据泄露&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;鱼叉式钓鱼&lt;/td&gt;
+ &lt;td&gt;定向邮件&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;企业数据&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;语音钓鱼&lt;/td&gt;
+ &lt;td&gt;电话&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;财务损失&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;短信钓鱼&lt;/td&gt;
+ &lt;td&gt;手机短信&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;账号被盗&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;水坑攻击&lt;/td&gt;
+ &lt;td&gt;被篡改网站&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;恶意软件&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;物理渗透&lt;/td&gt;
+ &lt;td&gt;现场接触&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;物理访问&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="钓鱼邮件"&gt;钓鱼邮件&lt;/h3&gt;
+&lt;p&gt;钓鱼邮件是最常见的社会工程学攻击方式。攻击者伪装成银行、电商平台、社交网络等可信机构，诱骗受害者点击恶意链接或提供敏感信息。&lt;/p&gt;
+&lt;h3 id="鱼叉式钓鱼"&gt;鱼叉式钓鱼&lt;/h3&gt;
+&lt;p&gt;比普通钓鱼更精准，攻击者会先收集目标的个人信息，然后发送高度定制化的钓鱼邮件。这类攻击针对特定个人或组织，成功率远高于普通钓鱼。&lt;/p&gt;
+&lt;h3 id="商业邮件欺诈bec"&gt;商业邮件欺诈（BEC）&lt;/h3&gt;
+&lt;p&gt;FBI的互联网犯罪投诉中心（IC3）报告显示，BEC攻击在2024年造成的损失超过29亿美元。攻击者冒充CEO或CFO，指示员工进行紧急转账。&lt;/p&gt;
+&lt;h2 id="如何识别钓鱼邮件"&gt;如何识别钓鱼邮件&lt;/h2&gt;
+&lt;h3 id="关键检查点"&gt;关键检查点&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;检查清单：
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;□ 发件人地址是否与官方域名一致
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 正确: support@apple.com
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 可疑: support@app1e.com（数字1代替字母l）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 可疑: support@apple-security.com（非官方子域名）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;□ 是否有紧迫性语言
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &amp;#34;您的账户将在24小时内被关闭&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &amp;#34;立即验证，否则将丢失所有数据&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;□ 链接是否指向正确的域名
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 悬停查看链接的真实URL
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 注意URL中的细微拼写差异
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;□ 是否要求提供敏感信息
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 正规机构不会通过邮件要求密码
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 银行不会通过邮件要求输入完整卡号
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;□ 邮件头信息是否正常
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 检查SPF、DKIM、DMARC验证结果
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="验证邮件真实性"&gt;验证邮件真实性&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 查看邮件原始头信息中的SPF记录&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 在邮件头中查找以下字段&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# Received-SPF: pass/fail&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# Authentication-Results: spf=pass/fail&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 手动检查发件人域名的SPF记录&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;dig TXT example.com | grep &lt;span style="color:#f1fa8c"&gt;&amp;#34;v=spf1&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 检查DKIM记录&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;dig TXT selector._domainkey.example.com
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 检查DMARC记录&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;dig TXT _dmarc.example.com
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="企业邮件安全配置"&gt;企业邮件安全配置&lt;/h2&gt;
+&lt;p&gt;配置SPF、DKIM和DMARC可以有效防止邮件域名被伪造：&lt;/p&gt;</description></item><item><title>为什么你的网站必须用HTTPS：SSL证书科普</title><link>https://watchkernel.com/posts/https-ssl-zhongyaoxing/</link><pubDate>Thu, 15 Jan 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/https-ssl-zhongyaoxing/</guid><description>&lt;h2 id="http-vs-https差别远比你想的大"&gt;HTTP vs HTTPS：差别远比你想的大&lt;/h2&gt;
+&lt;p&gt;HTTPS（HyperText Transfer Protocol Secure）是HTTP的加密版本。当你访问一个使用HTTPS的网站时，浏览器和服务器之间的所有通信都经过TLS（Transport Layer Security）协议加密，任何第三方都无法窃听或篡改传输的数据。&lt;/p&gt;
+&lt;p&gt;截至2025年底，全球排名前100万的网站中有超过95%已启用HTTPS。Google Chrome自2018年起就将所有HTTP网站标记为&amp;quot;不安全&amp;quot;。如果你的网站还在使用HTTP，是时候升级了。&lt;/p&gt;
+&lt;h2 id="https的工作原理"&gt;HTTPS的工作原理&lt;/h2&gt;
+&lt;h3 id="tls握手过程"&gt;TLS握手过程&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;客户端 服务器
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; |--- ClientHello (支持的TLS版本、 |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | 密码套件列表) -------&amp;gt; |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; |&amp;lt;------- ServerHello (选定的 |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | 密码套件、证书) ----------|
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; |--- 验证证书、生成预主密钥 |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | 用服务器公钥加密 --------&amp;gt; |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; |&amp;lt;------- 双方计算会话密钥 --------&amp;gt;|
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; |====== 加密通信开始 ===============|
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="tls-13-的改进"&gt;TLS 1.3 的改进&lt;/h3&gt;
+&lt;p&gt;TLS 1.3（RFC 8446）相比TLS 1.2有显著改进：&lt;/p&gt;</description></item><item><title>DDoS攻击原理与防御方案：网站安全必读</title><link>https://watchkernel.com/posts/ddos-gongji-fangyu/</link><pubDate>Tue, 13 Jan 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/ddos-gongji-fangyu/</guid><description>&lt;h2 id="ddos攻击现状"&gt;DDoS攻击现状&lt;/h2&gt;
+&lt;p&gt;DDoS（Distributed Denial of Service，分布式拒绝服务）攻击是互联网上最常见也最具破坏力的攻击方式之一。Cloudflare的2025年DDoS威胁报告显示，全球DDoS攻击数量同比增长了65%，峰值攻击流量已突破5 Tbps。&lt;/p&gt;
+&lt;p&gt;2024年10月，一次针对某全球CDN提供商的DDoS攻击达到了创纪录的5.6 Tbps，持续了约80秒。虽然持续时间不长，但足以对未做防护的目标造成毁灭性打击。&lt;/p&gt;
+&lt;h2 id="ddos攻击的三种主要类型"&gt;DDoS攻击的三种主要类型&lt;/h2&gt;
+&lt;h3 id="攻击类型对比"&gt;攻击类型对比&lt;/h3&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;攻击类型&lt;/th&gt;
+ &lt;th&gt;网络层&lt;/th&gt;
+ &lt;th&gt;原理&lt;/th&gt;
+ &lt;th&gt;典型代表&lt;/th&gt;
+ &lt;th&gt;攻击强度&lt;/th&gt;
+ &lt;th&gt;防御难度&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;流量型&lt;/td&gt;
+ &lt;td&gt;L3/L4&lt;/td&gt;
+ &lt;td&gt;带宽耗尽&lt;/td&gt;
+ &lt;td&gt;UDP Flood, ICMP Flood&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;协议型&lt;/td&gt;
+ &lt;td&gt;L3/L4&lt;/td&gt;
+ &lt;td&gt;资源耗尽&lt;/td&gt;
+ &lt;td&gt;SYN Flood, Ping of Death&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;应用层&lt;/td&gt;
+ &lt;td&gt;L7&lt;/td&gt;
+ &lt;td&gt;服务耗尽&lt;/td&gt;
+ &lt;td&gt;HTTP Flood, Slowloris&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="流量型攻击"&gt;流量型攻击&lt;/h3&gt;
+&lt;p&gt;通过发送大量数据包耗尽目标的网络带宽。常见的UDP Flood攻击利用UDP协议无需握手的特点，向目标发送大量UDP数据包。&lt;/p&gt;
+&lt;h3 id="协议型攻击"&gt;协议型攻击&lt;/h3&gt;
+&lt;p&gt;利用网络协议的设计缺陷耗尽服务器资源。SYN Flood是最经典的例子——攻击者发送大量SYN包但不完成三次握手，耗尽服务器的半开连接表。&lt;/p&gt;
+&lt;h3 id="应用层攻击"&gt;应用层攻击&lt;/h3&gt;
+&lt;p&gt;这是最难防御的类型。攻击者发送看似合法的HTTP请求，但请求量远超服务器处理能力。由于每个请求都看起来正常，传统防火墙难以区分攻击流量和正常流量。&lt;/p&gt;
+&lt;h2 id="基础防御系统层面"&gt;基础防御：系统层面&lt;/h2&gt;
+&lt;h3 id="linux内核参数优化"&gt;Linux内核参数优化&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# /etc/sysctl.d/anti-ddos.conf&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 启用SYN Cookie防御SYN Flood&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.ipv4.tcp_syncookies &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.ipv4.tcp_max_syn_backlog &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;65535&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.ipv4.tcp_synack_retries &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;2&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 减少TIME_WAIT连接&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.ipv4.tcp_fin_timeout &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;15&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.ipv4.tcp_tw_reuse &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 增大连接跟踪表&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.netfilter.nf_conntrack_max &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1048576&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 禁用ICMP广播响应&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.ipv4.icmp_echo_ignore_broadcasts &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 丢弃无效包&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.ipv4.conf.all.rp_filter &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;net.ipv4.conf.default.rp_filter &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 应用配置&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# sudo sysctl --system&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="iptables防护规则"&gt;iptables防护规则&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 限制每个IP的新连接速率&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport &lt;span style="color:#bd93f9"&gt;80&lt;/span&gt; -m connlimit --connlimit-above &lt;span style="color:#bd93f9"&gt;50&lt;/span&gt; -j DROP
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport &lt;span style="color:#bd93f9"&gt;443&lt;/span&gt; -m connlimit --connlimit-above &lt;span style="color:#bd93f9"&gt;50&lt;/span&gt; -j DROP
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 限制SYN包速率&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -p tcp --syn -m limit --limit 100/s --limit-burst &lt;span style="color:#bd93f9"&gt;200&lt;/span&gt; -j ACCEPT
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -p tcp --syn -j DROP
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 丢弃无效包&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -m state --state INVALID -j DROP
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 防御UDP Flood&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -p udp -m limit --limit 50/s -j ACCEPT
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -p udp -j DROP
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 防御ICMP Flood&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/s -j ACCEPT
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="中级防御nginx配置"&gt;中级防御：Nginx配置&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-nginx" data-lang="nginx"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# /etc/nginx/conf.d/anti-ddos.conf
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 限制请求速率
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;limit_req_zone&lt;/span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;$binary_remote_addr&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;zone=req_limit:10m&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;rate=10r/s&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;limit_conn_zone&lt;/span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;$binary_remote_addr&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;zone=conn_limit:10m&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;server&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;listen&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;80&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;server_name&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;example.com&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;# 应用速率限制
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;limit_req&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;zone=req_limit&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;burst=20&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;nodelay&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;limit_conn&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;conn_limit&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;10&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;# 限制请求体大小
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;client_body_buffer_size&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1k&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;client_header_buffer_size&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1k&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;client_max_body_size&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1m&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;large_client_header_buffers&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;2&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1k&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;# 超时设置
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;client_body_timeout&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;10&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;client_header_timeout&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;10&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;keepalive_timeout&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;5&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;5&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;send_timeout&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;10&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;# 屏蔽常见攻击User-Agent
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;if&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;(&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;$http_user_agent&lt;/span&gt; ~&lt;span style="color:#f1fa8c"&gt;*&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;(wget|curl|libwww|python|nikto|scan))&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;return&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;403&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="高级防御cdn与专业防护"&gt;高级防御：CDN与专业防护&lt;/h2&gt;
+&lt;p&gt;对于面临严重DDoS威胁的网站，仅靠服务器层面的防御是不够的。需要使用CDN或专业DDoS防护服务在网络边缘过滤攻击流量。&lt;/p&gt;</description></item><item><title>网络安全入门指南：每个人都该知道的基础知识</title><link>https://watchkernel.com/posts/wangluo-anquan-rumen/</link><pubDate>Sat, 03 Jan 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/wangluo-anquan-rumen/</guid><description>&lt;h2 id="什么是网络安全"&gt;什么是网络安全&lt;/h2&gt;
+&lt;p&gt;网络安全（Cybersecurity）是保护计算机系统、网络和数据免受未经授权访问、攻击和损害的实践。根据IBM《2025年数据泄露成本报告》，全球数据泄露的平均成本已达到488万美元，较前一年增长了10%。这一数字充分说明了网络安全的重要性。&lt;/p&gt;
+&lt;p&gt;无论你是普通互联网用户还是IT从业者，理解网络安全的基础知识都是当务之急。网络攻击不再只针对大型企业，中小型企业甚至个人用户同样是攻击目标。&lt;/p&gt;
+&lt;h2 id="常见网络安全威胁"&gt;常见网络安全威胁&lt;/h2&gt;
+&lt;h3 id="恶意软件malware"&gt;恶意软件（Malware）&lt;/h3&gt;
+&lt;p&gt;恶意软件是最广泛的网络威胁之一，包括病毒、木马、勒索软件和间谍软件。2024年WannaCry变种仍在全球传播，影响了超过150个国家的计算机系统。&lt;/p&gt;
+&lt;h3 id="网络钓鱼phishing"&gt;网络钓鱼（Phishing）&lt;/h3&gt;
+&lt;p&gt;钓鱼攻击通过伪装成可信来源的电子邮件或网站，诱骗用户提供敏感信息。据Verizon的数据泄露调查报告显示，约36%的数据泄露涉及网络钓鱼。&lt;/p&gt;
+&lt;h3 id="中间人攻击man-in-the-middle"&gt;中间人攻击（Man-in-the-Middle）&lt;/h3&gt;
+&lt;p&gt;攻击者在两个通信方之间截取和篡改数据。在使用公共WiFi时尤其需要警惕这类攻击。&lt;/p&gt;
+&lt;h3 id="ddos攻击"&gt;DDoS攻击&lt;/h3&gt;
+&lt;p&gt;分布式拒绝服务攻击通过大量恶意流量使目标服务器瘫痪。详细的防御方案可以参考我们的 &lt;a href="https://watchkernel.com/posts/ddos-gongji-fangyu/"&gt;DDoS攻击原理与防御方案&lt;/a&gt;。&lt;/p&gt;
+&lt;h2 id="网络安全威胁分类总览"&gt;网络安全威胁分类总览&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;威胁类型&lt;/th&gt;
+ &lt;th&gt;攻击方式&lt;/th&gt;
+ &lt;th&gt;危害程度&lt;/th&gt;
+ &lt;th&gt;防御难度&lt;/th&gt;
+ &lt;th&gt;常见目标&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;恶意软件&lt;/td&gt;
+ &lt;td&gt;文件感染/下载&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;个人/企业&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;网络钓鱼&lt;/td&gt;
+ &lt;td&gt;伪装邮件/网站&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;个人用户&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;DDoS攻击&lt;/td&gt;
+ &lt;td&gt;流量洪泛&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;网站/服务器&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;SQL注入&lt;/td&gt;
+ &lt;td&gt;数据库操纵&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;Web应用&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;零日漏洞&lt;/td&gt;
+ &lt;td&gt;利用未知缺陷&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;所有系统&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;社会工程&lt;/td&gt;
+ &lt;td&gt;心理操纵&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;个人用户&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="网络安全基本原则"&gt;网络安全基本原则&lt;/h2&gt;
+&lt;h3 id="cia三要素"&gt;CIA三要素&lt;/h3&gt;
+&lt;p&gt;网络安全的核心建立在三大支柱之上：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;机密性（Confidentiality）&lt;/strong&gt;：确保信息只被授权人员访问&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;完整性（Integrity）&lt;/strong&gt;：确保数据不被未经授权地修改&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;可用性（Availability）&lt;/strong&gt;：确保授权用户能够正常访问资源&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="最小权限原则"&gt;最小权限原则&lt;/h3&gt;
+&lt;p&gt;每个用户和程序只应拥有完成其任务所需的最低权限。这是防止权限滥用和限制攻击影响范围的重要策略。&lt;/p&gt;
+&lt;h3 id="纵深防御策略"&gt;纵深防御策略&lt;/h3&gt;
+&lt;p&gt;不要依赖单一安全措施。应该在网络层、主机层、应用层和数据层分别部署安全控制措施，形成多层防护。&lt;/p&gt;
+&lt;h2 id="个人用户必做的安全措施"&gt;个人用户必做的安全措施&lt;/h2&gt;
+&lt;h3 id="密码安全"&gt;密码安全&lt;/h3&gt;
+&lt;p&gt;使用强密码是最基础也是最重要的安全措施。建议每个账户使用独立的复杂密码，并配合&lt;a href="https://watchkernel.com/posts/mima-guanli-zuijia/"&gt;密码管理工具&lt;/a&gt;来管理。&lt;/p&gt;
+&lt;h3 id="启用两步验证"&gt;启用两步验证&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://watchkernel.com/posts/liang-bu-yanzheng/"&gt;两步验证（2FA）&lt;/a&gt;能在密码之外增加一层保护。即使密码被盗，攻击者也无法直接登录你的账户。&lt;/p&gt;
+&lt;h3 id="保持系统更新"&gt;保持系统更新&lt;/h3&gt;
+&lt;p&gt;及时安装操作系统和软件的安全更新。许多攻击利用的是已知但未修补的漏洞。&lt;/p&gt;
+&lt;h3 id="基本安全配置示例"&gt;基本安全配置示例&lt;/h3&gt;
+&lt;p&gt;以下是Windows系统的基本安全检查命令：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-powershell" data-lang="powershell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 检查Windows防火墙状态&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;netsh advfirewall show allprofiles state
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 查看最近的安全事件日志&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;Get-EventLog&lt;/span&gt; -LogName Security -Newest &lt;span style="color:#bd93f9"&gt;20&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 检查已安装的安全更新&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;Get-HotFix&lt;/span&gt; | &lt;span style="color:#8be9fd;font-style:italic"&gt;Sort-Object&lt;/span&gt; InstalledOn -Descending | &lt;span style="color:#8be9fd;font-style:italic"&gt;Select-Object&lt;/span&gt; -First &lt;span style="color:#bd93f9"&gt;10&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;对于Linux用户，可以执行以下基本安全检查：&lt;/p&gt;</description></item></channel></rss>

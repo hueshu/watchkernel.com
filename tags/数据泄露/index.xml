@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>数据泄露 on 安全前沿</title><link>https://watchkernel.com/tags/%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2/</link><description>Recent content in 数据泄露 on 安全前沿</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 23 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://watchkernel.com/tags/%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2/index.xml" rel="self" type="application/rss+xml"/><item><title>数据泄露后该怎么办：个人信息保护应急指南</title><link>https://watchkernel.com/posts/shuju-xielu-yingdui/</link><pubDate>Fri, 23 Jan 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/shuju-xielu-yingdui/</guid><description>&lt;h2 id="数据泄露已成常态"&gt;数据泄露已成常态&lt;/h2&gt;
+&lt;p&gt;数据泄露事件的频率和规模都在持续增长。根据IBM的报告，2025年全球数据泄露的平均成本达到488万美元，而个人信息泄露的影响同样不可忽视。Have I Been Pwned数据库收录的泄露账户数已超过140亿条——这意味着你的邮箱和密码很可能已经出现在某次泄露事件中。&lt;/p&gt;
+&lt;p&gt;2024年的几起重大泄露事件尤为引人注目：一家大型电信运营商泄露了7300万用户的个人信息，一个数据经纪商被曝泄露了29亿条个人记录。这些事件再次敲响了警钟。&lt;/p&gt;
+&lt;h2 id="如何发现你的数据被泄露"&gt;如何发现你的数据被泄露&lt;/h2&gt;
+&lt;h3 id="主动检测方法"&gt;主动检测方法&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 使用HIBP API检查邮箱是否泄露（需要API Key）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;curl -s &lt;span style="color:#f1fa8c"&gt;&amp;#34;https://haveibeenpwned.com/api/v3/breachedaccount/your@email.com&amp;#34;&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; -H &lt;span style="color:#f1fa8c"&gt;&amp;#34;hibp-api-key: YOUR_API_KEY&amp;#34;&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; -H &lt;span style="color:#f1fa8c"&gt;&amp;#34;user-agent: Security-Check&amp;#34;&lt;/span&gt; | python3 -m json.tool
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 检查密码是否出现在泄露数据库中（使用k-Anonymity，安全）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 只发送密码SHA-1哈希的前5位&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;echo&lt;/span&gt; -n &lt;span style="color:#f1fa8c"&gt;&amp;#34;your_password&amp;#34;&lt;/span&gt; | sha1sum
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 取前5位到 api.pwnedpasswords.com/range/XXXXX 查询&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="泄露通知渠道"&gt;泄露通知渠道&lt;/h3&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;渠道&lt;/th&gt;
+ &lt;th&gt;说明&lt;/th&gt;
+ &lt;th&gt;及时性&lt;/th&gt;
+ &lt;th&gt;可靠性&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Have I Been Pwned&lt;/td&gt;
+ &lt;td&gt;邮箱泄露检查&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Firefox Monitor&lt;/td&gt;
+ &lt;td&gt;Mozilla泄露监控&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Google安全检查&lt;/td&gt;
+ &lt;td&gt;Google账户安全&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;企业通知邮件&lt;/td&gt;
+ &lt;td&gt;被泄露企业通知&lt;/td&gt;
+ &lt;td&gt;低&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;暗网监控服务&lt;/td&gt;
+ &lt;td&gt;付费暗网监控&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="数据泄露后的紧急响应步骤"&gt;数据泄露后的紧急响应步骤&lt;/h2&gt;
+&lt;h3 id="第一阶段立即行动0-24小时"&gt;第一阶段：立即行动（0-24小时）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;步骤1：更改受影响账户密码&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;立即更改泄露涉及的账户密码。如果你在其他账户上使用了相同密码（这是绝对不应该的），也要一并更改。使用&lt;a href="https://watchkernel.com/posts/mima-guanli-zuijia/"&gt;密码管理器&lt;/a&gt;生成独立的强密码。&lt;/p&gt;</description></item></channel></rss>

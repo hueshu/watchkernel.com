@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>漏洞修复 on 安全前沿</title><link>https://watchkernel.com/tags/%E6%BC%8F%E6%B4%9E%E4%BF%AE%E5%A4%8D/</link><description>Recent content in 漏洞修复 on 安全前沿</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 31 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://watchkernel.com/tags/%E6%BC%8F%E6%B4%9E%E4%BF%AE%E5%A4%8D/index.xml" rel="self" type="application/rss+xml"/><item><title>WordPress常见安全漏洞与修复方法</title><link>https://watchkernel.com/posts/wordpress-anquan-wenti/</link><pubDate>Sat, 31 Jan 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/wordpress-anquan-wenti/</guid><description>&lt;h2 id="wordpress安全现状"&gt;WordPress安全现状&lt;/h2&gt;
+&lt;p&gt;WordPress驱动着全球超过43%的网站，庞大的用户基数使其成为攻击者最青睐的目标。Sucuri的网站安全报告显示，2025年被入侵的CMS网站中，超过90%运行的是WordPress。WPScan漏洞数据库中已记录了超过50,000个WordPress相关的漏洞。&lt;/p&gt;
+&lt;p&gt;然而，问题往往不在WordPress核心本身——大多数安全事件源于过时的插件、弱密码和错误的配置。&lt;/p&gt;
+&lt;h2 id="wordpress常见漏洞类型"&gt;WordPress常见漏洞类型&lt;/h2&gt;
+&lt;h3 id="漏洞分布统计"&gt;漏洞分布统计&lt;/h3&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;漏洞来源&lt;/th&gt;
+ &lt;th&gt;占比&lt;/th&gt;
+ &lt;th&gt;常见漏洞类型&lt;/th&gt;
+ &lt;th&gt;危害程度&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;插件漏洞&lt;/td&gt;
+ &lt;td&gt;55%&lt;/td&gt;
+ &lt;td&gt;XSS, SQLi, RCE&lt;/td&gt;
+ &lt;td&gt;高-极高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;主题漏洞&lt;/td&gt;
+ &lt;td&gt;15%&lt;/td&gt;
+ &lt;td&gt;XSS, 文件包含&lt;/td&gt;
+ &lt;td&gt;中-高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;核心漏洞&lt;/td&gt;
+ &lt;td&gt;5%&lt;/td&gt;
+ &lt;td&gt;多种&lt;/td&gt;
+ &lt;td&gt;中-高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;配置错误&lt;/td&gt;
+ &lt;td&gt;15%&lt;/td&gt;
+ &lt;td&gt;信息泄露, 权限不当&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;弱密码&lt;/td&gt;
+ &lt;td&gt;10%&lt;/td&gt;
+ &lt;td&gt;暴力破解&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="关键安全漏洞与修复"&gt;关键安全漏洞与修复&lt;/h2&gt;
+&lt;h3 id="1-sql注入"&gt;1. SQL注入&lt;/h3&gt;
+&lt;p&gt;WordPress插件中的SQL注入漏洞非常常见。例如CVE-2024-2876影响了一个拥有百万安装量的表单插件。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;修复方案：&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-php" data-lang="php"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;// 错误的做法 - 直接拼接SQL
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;$results&lt;/span&gt; &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;$wpdb&lt;/span&gt;&lt;span style="color:#ff79c6"&gt;-&amp;gt;&lt;/span&gt;&lt;span style="color:#50fa7b"&gt;get_results&lt;/span&gt;(
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;SELECT * FROM &lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;{&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;$wpdb&lt;/span&gt;&lt;span style="color:#ff79c6"&gt;-&amp;gt;&lt;/span&gt;&lt;span style="color:#50fa7b"&gt;posts&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt; WHERE post_title = &amp;#39;&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;{&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;$_GET&lt;/span&gt;[&lt;span style="color:#f1fa8c"&gt;&amp;#39;title&amp;#39;&lt;/span&gt;]&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;&amp;#39;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;// 正确的做法 - 使用预处理语句
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;$results&lt;/span&gt; &lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;$wpdb&lt;/span&gt;&lt;span style="color:#ff79c6"&gt;-&amp;gt;&lt;/span&gt;&lt;span style="color:#50fa7b"&gt;get_results&lt;/span&gt;(
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;$wpdb&lt;/span&gt;&lt;span style="color:#ff79c6"&gt;-&amp;gt;&lt;/span&gt;&lt;span style="color:#50fa7b"&gt;prepare&lt;/span&gt;(
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;SELECT * FROM &lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;{&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;$wpdb&lt;/span&gt;&lt;span style="color:#ff79c6"&gt;-&amp;gt;&lt;/span&gt;&lt;span style="color:#50fa7b"&gt;posts&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt; WHERE post_title = %s&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; sanitize_text_field(&lt;span style="color:#8be9fd;font-style:italic"&gt;$_GET&lt;/span&gt;[&lt;span style="color:#f1fa8c"&gt;&amp;#39;title&amp;#39;&lt;/span&gt;])
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; )
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;更多关于SQL注入防御的内容，请参阅&lt;a href="https://watchkernel.com/posts/sql-zhuru-fangyu/"&gt;SQL注入攻击防御&lt;/a&gt;。&lt;/p&gt;</description></item></channel></rss>

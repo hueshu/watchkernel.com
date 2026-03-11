@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>无线网络 on 安全前沿</title><link>https://watchkernel.com/tags/%E6%97%A0%E7%BA%BF%E7%BD%91%E7%BB%9C/</link><description>Recent content in 无线网络 on 安全前沿</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 17 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://watchkernel.com/tags/%E6%97%A0%E7%BA%BF%E7%BD%91%E7%BB%9C/index.xml" rel="self" type="application/rss+xml"/><item><title>无线网络安全：WiFi防蹭网与安全配置</title><link>https://watchkernel.com/posts/wuxian-wangluo-anquan/</link><pubDate>Tue, 17 Feb 2026 00:00:00 +0000</pubDate><guid>https://watchkernel.com/posts/wuxian-wangluo-anquan/</guid><description>&lt;h2 id="wifi安全为何重要"&gt;WiFi安全为何重要&lt;/h2&gt;
+&lt;p&gt;无线网络已经成为我们日常生活中不可或缺的基础设施。然而，WiFi的便利性也带来了安全隐患。与有线网络不同，无线信号可以穿越墙壁被周围的任何设备接收。一个不安全的WiFi网络就像一扇敞开的门，任何人都可以窥探你的网络活动。&lt;/p&gt;
+&lt;p&gt;Kaspersky的研究显示，全球约25%的WiFi热点没有使用任何加密，而使用过时WEP加密的网络仍有约6%。&lt;/p&gt;
+&lt;h2 id="wifi加密协议演进"&gt;WiFi加密协议演进&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;协议&lt;/th&gt;
+ &lt;th&gt;发布年份&lt;/th&gt;
+ &lt;th&gt;加密方式&lt;/th&gt;
+ &lt;th&gt;安全性&lt;/th&gt;
+ &lt;th&gt;当前状态&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WEP&lt;/td&gt;
+ &lt;td&gt;1997&lt;/td&gt;
+ &lt;td&gt;RC4&lt;/td&gt;
+ &lt;td&gt;极弱&lt;/td&gt;
+ &lt;td&gt;已淘汰&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA&lt;/td&gt;
+ &lt;td&gt;2003&lt;/td&gt;
+ &lt;td&gt;TKIP&lt;/td&gt;
+ &lt;td&gt;弱&lt;/td&gt;
+ &lt;td&gt;不推荐&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA2-Personal&lt;/td&gt;
+ &lt;td&gt;2004&lt;/td&gt;
+ &lt;td&gt;AES-CCMP&lt;/td&gt;
+ &lt;td&gt;中&lt;/td&gt;
+ &lt;td&gt;可接受&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA2-Enterprise&lt;/td&gt;
+ &lt;td&gt;2004&lt;/td&gt;
+ &lt;td&gt;AES-CCMP+802.1X&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;推荐&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA3-Personal&lt;/td&gt;
+ &lt;td&gt;2018&lt;/td&gt;
+ &lt;td&gt;SAE+AES-GCMP&lt;/td&gt;
+ &lt;td&gt;高&lt;/td&gt;
+ &lt;td&gt;强烈推荐&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;WPA3-Enterprise&lt;/td&gt;
+ &lt;td&gt;2018&lt;/td&gt;
+ &lt;td&gt;192位加密套件&lt;/td&gt;
+ &lt;td&gt;极高&lt;/td&gt;
+ &lt;td&gt;企业推荐&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;WPA3引入了SAE（Simultaneous Authentication of Equals）握手机制，解决了WPA2容易遭受离线字典攻击的问题。如果你的路由器支持WPA3，强烈建议升级。&lt;/p&gt;
+&lt;h2 id="路由器安全配置"&gt;路由器安全配置&lt;/h2&gt;
+&lt;h3 id="基本安全设置"&gt;基本安全设置&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;路由器安全配置清单：
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;1. 更改默认管理密码
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 使用15个字符以上的强密码
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 不要使用admin/password等默认凭据
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;2. 更改默认SSID
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 不要使用包含路由器型号的名称
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 不要使用个人信息（如姓名、门牌号）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;3. 启用WPA3加密（如不支持则选WPA2-AES）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 绝对不要使用WEP或WPA-TKIP
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - WiFi密码至少20个字符
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;4. 更新固件
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 检查并安装最新固件
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 如支持，启用自动更新
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;5. 禁用WPS（WiFi Protected Setup）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - WPS存在已知的暴力破解漏洞
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;6. 禁用远程管理
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 仅允许通过LAN管理路由器
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;7. 更改管理端口
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 将管理界面端口从80改为其他端口
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;8. 启用防火墙
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 路由器内置防火墙应保持启用状态
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="高级安全配置"&gt;高级安全配置&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;高级设置：
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;1. MAC地址过滤
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 虽然可以被绕过，但增加了一层门槛
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;2. 隐藏SSID
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 不广播网络名称（安全性有限但可减少被发现的概率）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;3. 分离访客网络
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 为访客创建独立的WiFi网络
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 限制访客网络的带宽和访问权限
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 隔离访客网络与主网络
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;4. 使用DNS过滤
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 设置路由器使用安全DNS（如1.1.1.3或9.9.9.9）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 过滤恶意域名和钓鱼网站
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;5. 启用日志记录
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 监控连接到网络的设备
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - 定期检查异常连接
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="检测蹭网设备"&gt;检测蹭网设备&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 使用nmap扫描网络中的设备&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nmap -sn 192.168.1.0/24
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 使用arp-scan发现网络设备&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo arp-scan --localnet
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 输出格式化的设备列表&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo arp-scan --localnet | awk &lt;span style="color:#f1fa8c"&gt;&amp;#39;/[0-9a-f]{2}:/{print $1, $2, $3}&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="常见设备识别"&gt;常见设备识别&lt;/h3&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;MAC前缀&lt;/th&gt;
+ &lt;th&gt;厂商&lt;/th&gt;
+ &lt;th&gt;常见设备&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;00:50:56&lt;/td&gt;
+ &lt;td&gt;VMware&lt;/td&gt;
+ &lt;td&gt;虚拟机&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;B8:27:EB&lt;/td&gt;
+ &lt;td&gt;Raspberry Pi&lt;/td&gt;
+ &lt;td&gt;树莓派&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;AC:DE:48&lt;/td&gt;
+ &lt;td&gt;Apple&lt;/td&gt;
+ &lt;td&gt;iPhone/iPad&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;3C:5A:B4&lt;/td&gt;
+ &lt;td&gt;Google&lt;/td&gt;
+ &lt;td&gt;Pixel/Nest&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;FC:A1:83&lt;/td&gt;
+ &lt;td&gt;Amazon&lt;/td&gt;
+ &lt;td&gt;Echo/Kindle&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="公共wifi安全"&gt;公共WiFi安全&lt;/h2&gt;
+&lt;h3 id="公共wifi的风险"&gt;公共WiFi的风险&lt;/h3&gt;
+&lt;p&gt;公共WiFi（如咖啡店、机场）是中间人攻击的高发区域。攻击者可以：&lt;/p&gt;</description></item></channel></rss>

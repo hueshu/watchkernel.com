@@ -1,0 +1,176 @@
+<!doctype html><html lang=zh-CN><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Linux服务器安全配置：SSH加固与入侵检测 | 安全前沿</title><meta name=description content="详细的Linux服务器安全配置教程，重点讲解SSH安全加固、入侵检测系统部署和安全监控方案。"><link rel=canonical href=https://watchkernel.com/posts/linux-anquan-peizhi/><style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,segoe ui,noto sans sc,pingfang sc,hiragino sans gb,microsoft yahei,sans-serif;background-color:#1f2937;color:#f3f4f6;line-height:1.7;min-height:100vh;display:flex;flex-direction:column}a{color:#f59e0b;text-decoration:none;transition:color .2s ease}a:hover{color:#fbbf24;text-decoration:underline}img{max-width:100%;height:auto}.site-wrapper{max-width:1100px;margin:0 auto;padding:0 1.25rem;width:100%}.site-header{background-color:#111827;border-bottom:3px solid #f59e0b;padding:0;position:sticky;top:0;z-index:100}.header-inner{max-width:1100px;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:60px}.site-logo{display:flex;align-items:center;gap:.5rem;font-size:1.35rem;font-weight:800;color:#f3f4f6;text-decoration:none;letter-spacing:.02em}.site-logo:hover{color:#f3f4f6;text-decoration:none}.site-logo .shield{color:#f59e0b;font-size:1.5rem}.site-logo .logo-text{background:linear-gradient(90deg,#f59e0b,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.site-nav{display:flex;align-items:center;gap:0}.site-nav a{color:#d1d5db;font-size:.875rem;font-weight:500;padding:0 .85rem;height:60px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s ease}.site-nav a:hover,.site-nav a.active{color:#f59e0b;border-bottom-color:#f59e0b;text-decoration:none;background-color:rgba(245,158,11,5%)}.nav-toggle{display:none;background:0 0;border:none;color:#f59e0b;font-size:1.5rem;cursor:pointer;padding:.25rem}.site-main{flex:1;padding:2rem 0}.card{background-color:#374151;border:1px solid #4b5563;padding:1.5rem;margin-bottom:1rem;transition:border-color .2s ease,transform .2s ease}.card:hover{border-color:#f59e0b;transform:translateY(-1px)}.timeline-item{display:flex;gap:1.5rem;padding:1.25rem 0 1.25rem 1.5rem;border-left:3px solid #f59e0b;margin-left:.5rem;position:relative}.timeline-item::before{content:'';position:absolute;left:-7px;top:1.75rem;width:11px;height:11px;background-color:#f59e0b;border:2px solid #1f2937}.timeline-date{flex-shrink:0;width:90px;font-size:.8rem;color:#9ca3af;font-weight:600;padding-top:.15rem;font-variant-numeric:tabular-nums}.timeline-content{flex:1;min-width:0}.timeline-content h3{font-size:1.05rem;font-weight:700;margin-bottom:.4rem;line-height:1.4}.timeline-content h3 a{color:#f3f4f6}.timeline-content h3 a:hover{color:#f59e0b;text-decoration:none}.timeline-excerpt{font-size:.875rem;color:#9ca3af;line-height:1.6;margin-bottom:.6rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.badge{display:inline-block;background-color:rgba(245,158,11,.15);color:#f59e0b;font-size:.7rem;font-weight:600;padding:.15rem .55rem;border:1px solid rgba(245,158,11,.3);margin-right:.35rem;margin-bottom:.25rem;text-transform:uppercase;letter-spacing:.03em}.badge:hover{background-color:rgba(245,158,11,.25);text-decoration:none;color:#fbbf24}.badge-category{background-color:rgba(245,158,11,.2);border-color:#f59e0b}.featured-post{background-color:#374151;border:2px solid #f59e0b;border-top:4px solid #f59e0b;padding:2rem;margin-bottom:2.5rem;position:relative}.featured-label{position:absolute;top:0;left:0;background-color:#f59e0b;color:#111827;font-size:.7rem;font-weight:800;padding:.25rem .75rem;text-transform:uppercase;letter-spacing:.08em}.featured-post h2{font-size:1.6rem;font-weight:800;margin-top:1rem;margin-bottom:.75rem;line-height:1.3}.featured-post h2 a{color:#f3f4f6}.featured-post h2 a:hover{color:#f59e0b;text-decoration:none}.featured-excerpt{color:#d1d5db;font-size:.95rem;line-height:1.7;margin-bottom:1rem}.featured-meta{font-size:.8rem;color:#9ca3af}.section-heading{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:2px solid #374151}.section-heading h2{font-size:1.2rem;font-weight:800;color:#f3f4f6;text-transform:uppercase;letter-spacing:.05em}.section-heading .accent-bar{width:4px;height:1.5rem;background-color:#f59e0b;flex-shrink:0}.tag-cloud{background-color:#374151;border:1px solid #4b5563;padding:1.25rem;margin-bottom:2rem}.tag-cloud-title{font-size:.85rem;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:1px solid #4b5563}.tag-cloud-list{display:flex;flex-wrap:wrap;gap:.35rem}.category-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}.category-nav a{display:inline-flex;align-items:center;gap:.35rem;background-color:#374151;color:#d1d5db;font-size:.8rem;font-weight:600;padding:.5rem 1rem;border:1px solid #4b5563;transition:all .2s ease}.category-nav a:hover{background-color:#f59e0b;color:#111827;border-color:#f59e0b;text-decoration:none}.category-nav a .count{background-color:rgba(0,0,0,.2);font-size:.7rem;padding:.1rem .4rem}.post-header{border-top:4px solid #f59e0b;background-color:#374151;padding:2rem;margin-bottom:2rem}.post-header h1{font-size:1.8rem;font-weight:800;line-height:1.3;margin-bottom:1rem}.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;font-size:.825rem;color:#9ca3af}.post-meta .meta-item{display:flex;align-items:center;gap:.3rem}.post-meta .meta-separator{color:#4b5563}.post-content{max-width:100%;line-height:1.85;font-size:1rem}.post-content h2{font-size:1.4rem;font-weight:700;margin:2rem 0 1rem;padding-bottom:.5rem;border-bottom:2px solid #374151;color:#f59e0b}.post-content h3{font-size:1.15rem;font-weight:700;margin:1.75rem 0 .75rem;color:#f3f4f6}.post-content h4{font-size:1rem;font-weight:600;margin:1.5rem 0 .5rem;color:#d1d5db}.post-content p{margin-bottom:1.25rem}.post-content ul,.post-content ol{margin-bottom:1.25rem;padding-left:1.5rem}.post-content li{margin-bottom:.4rem}.post-content blockquote{border-left:4px solid #f59e0b;background-color:#374151;padding:1rem 1.25rem;margin:1.5rem 0;font-style:italic;color:#d1d5db}.post-content pre{background-color:#111827;border:1px solid #374151;padding:1.25rem;overflow-x:auto;margin:1.5rem 0;font-size:.875rem;line-height:1.6}.post-content code{font-family:sf mono,fira code,fira mono,Menlo,Consolas,monospace;font-size:.875em}.post-content p code,.post-content li code{background-color:#374151;padding:.15rem .4rem;border:1px solid #4b5563}.post-content table{width:100%;border-collapse:collapse;margin:1.5rem 0}.post-content th{background-color:#374151;border:1px solid #4b5563;padding:.65rem .85rem;text-align:left;font-weight:700;color:#f59e0b;font-size:.875rem}.post-content td{border:1px solid #4b5563;padding:.65rem .85rem;font-size:.875rem}.post-content img{margin:1.5rem 0;border:1px solid #4b5563}.post-content a{border-bottom:1px solid rgba(245,158,11,.3)}.post-content a:hover{border-bottom-color:#f59e0b}.post-tags{margin-top:2.5rem;padding-top:1.5rem;border-top:2px solid #374151}.post-tags-label{font-size:.8rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem}.related-posts{margin-top:3rem;padding-top:2rem;border-top:2px solid #374151}.related-posts h3{font-size:1rem;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1rem}.related-list{display:grid;gap:.75rem}.related-item{display:flex;align-items:baseline;gap:.75rem;padding:.75rem 1rem;background-color:#374151;border-left:3px solid #4b5563;transition:border-color .2s ease}.related-item:hover{border-left-color:#f59e0b}.related-item .related-date{font-size:.75rem;color:#6b7280;flex-shrink:0;font-variant-numeric:tabular-nums}.related-item a{color:#d1d5db;font-size:.9rem}.related-item a:hover{color:#f59e0b}.taxonomy-header{text-align:center;padding:2rem 0 1.5rem;margin-bottom:2rem;border-bottom:2px solid #374151}.taxonomy-header h1{font-size:1.6rem;font-weight:800}.taxonomy-header .taxonomy-label{font-size:.8rem;color:#9ca3af;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}.taxonomy-header .taxonomy-name{color:#f59e0b}.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem}.term-card{display:flex;justify-content:space-between;align-items:center;background-color:#374151;border:1px solid #4b5563;padding:.85rem 1.1rem;transition:all .2s ease}.term-card:hover{border-color:#f59e0b;text-decoration:none}.term-card .term-name{color:#f3f4f6;font-weight:600;font-size:.9rem}.term-card:hover .term-name{color:#f59e0b}.term-card .term-count{background-color:rgba(245,158,11,.15);color:#f59e0b;font-size:.7rem;font-weight:700;padding:.2rem .55rem;min-width:1.5rem;text-align:center}.pagination{display:flex;justify-content:center;align-items:center;gap:.5rem;margin-top:2.5rem;padding-top:1.5rem;border-top:2px solid #374151}.pagination a,.pagination span{display:inline-flex;align-items:center;justify-content:center;min-width:2.25rem;height:2.25rem;padding:0 .6rem;font-size:.85rem;font-weight:600;background-color:#374151;color:#d1d5db;border:1px solid #4b5563;transition:all .2s ease}.pagination a:hover{background-color:#f59e0b;color:#111827;border-color:#f59e0b;text-decoration:none}.pagination .active{background-color:#f59e0b;color:#111827;border-color:#f59e0b}.pagination .disabled{opacity:.4;cursor:not-allowed}.site-footer{background-color:#111827;border-top:3px solid #f59e0b;padding:1.5rem 0;margin-top:auto}.footer-inner{max-width:1100px;margin:0 auto;padding:0 1.25rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#6b7280}.footer-inner a{color:#9ca3af}.footer-inner a:hover{color:#f59e0b}.footer-security{display:flex;align-items:center;gap:.35rem}.footer-security .lock-icon{color:#f59e0b}.empty-state{text-align:center;padding:4rem 1rem;color:#6b7280}.empty-state .empty-icon{font-size:2.5rem;margin-bottom:1rem;opacity:.5}.empty-state p{font-size:.95rem}@media(max-width:768px){.header-inner{height:auto;flex-wrap:wrap;padding:.75rem 1.25rem}.nav-toggle{display:block}.site-nav{display:none;width:100%;flex-direction:column;padding-bottom:.5rem}.site-nav.open{display:flex}.site-nav a{height:auto;padding:.6rem 0;border-bottom:none;border-left:2px solid transparent;padding-left:.75rem}.site-nav a:hover,.site-nav a.active{border-left-color:#f59e0b;border-bottom:none}.timeline-item{flex-direction:column;gap:.25rem}.timeline-date{width:auto}.featured-post{padding:1.5rem}.featured-post h2{font-size:1.3rem}.post-header{padding:1.5rem}.post-header h1{font-size:1.4rem}.post-meta{flex-direction:column;gap:.4rem}.post-meta .meta-separator{display:none}.footer-inner{flex-direction:column;gap:.5rem;text-align:center}.terms-grid{grid-template-columns:1fr}}</style></head><body><header class=site-header><div class=header-inner><a href=https://watchkernel.com/ class=site-logo><span class=shield>&#x1f6e1;</span>
+<span class=logo-text>安全前沿</span>
+</a><button class=nav-toggle onclick='document.querySelector(".site-nav").classList.toggle("open")' aria-label="Toggle navigation">&#9776;</button><nav class=site-nav><a href=https://watchkernel.com/>首页</a>
+<a href=https://watchkernel.com/categories/安全资讯/>安全资讯</a>
+<a href=https://watchkernel.com/categories/隐私保护/>隐私保护</a>
+<a href=https://watchkernel.com/categories/安全工具/>安全工具</a>
+<a href=https://watchkernel.com/categories/服务器安全/>服务器安全</a></nav></div></header><main class=site-main><div class=site-wrapper><article><div class=post-header><h1>Linux服务器安全配置：SSH加固与入侵检测</h1><div class=post-meta><span class=meta-item><time datetime=2026-01-17>2026年01月17日</time>
+</span><span class=meta-separator>|</span>
+<span class=meta-item><a href=https://watchkernel.com/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E5%85%A8/ class="badge badge-category">服务器安全</a>
+</span><span class=meta-separator>|</span>
+<span class=meta-item><a href=https://watchkernel.com/tags/linux%E5%AE%89%E5%85%A8/ class=badge>Linux安全</a>
+<a href=https://watchkernel.com/tags/ssh%E5%8A%A0%E5%9B%BA/ class=badge>SSH加固</a>
+<a href=https://watchkernel.com/tags/%E5%85%A5%E4%BE%B5%E6%A3%80%E6%B5%8B/ class=badge>入侵检测</a>
+<a href=https://watchkernel.com/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E5%85%A8/ class=badge>服务器安全</a></span></div></div><div class=post-content><h2 id=linux服务器面临的安全威胁>Linux服务器面临的安全威胁</h2><p>Linux服务器是互联网基础设施的基石，全球超过96%的Web服务器运行在Linux上。然而，这也使其成为攻击者的首要目标。Crowdstrike的报告显示，2025年针对Linux系统的恶意软件数量增长了35%，其中SSH暴力破解和权限提升攻击最为普遍。</p><p>CVE-2024-6387（regreSSHion）是一个影响OpenSSH的严重漏洞，允许未经认证的远程代码执行。这类漏洞的出现再次提醒我们，SSH安全配置和系统加固的重要性。</p><h2 id=ssh深度加固>SSH深度加固</h2><h3 id=基础配置>基础配置</h3><p>编辑 <code>/etc/ssh/sshd_config</code>：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#6272a4># === 基础安全 ===</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 使用SSH协议v2</span>
+</span></span><span style=display:flex><span>Protocol <span style=color:#bd93f9>2</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 更改默认端口</span>
+</span></span><span style=display:flex><span>Port <span style=color:#bd93f9>58222</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 禁用root登录</span>
+</span></span><span style=display:flex><span>PermitRootLogin no
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 禁用密码认证</span>
+</span></span><span style=display:flex><span>PasswordAuthentication no
+</span></span><span style=display:flex><span>ChallengeResponseAuthentication no
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 启用公钥认证</span>
+</span></span><span style=display:flex><span>PubkeyAuthentication yes
+</span></span><span style=display:flex><span>AuthorizedKeysFile .ssh/authorized_keys
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># === 访问控制 ===</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 仅允许特定用户</span>
+</span></span><span style=display:flex><span>AllowUsers admin deployer
+</span></span><span style=display:flex><span><span style=color:#6272a4># 或按组限制</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># AllowGroups ssh-users</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 最大认证尝试次数</span>
+</span></span><span style=display:flex><span>MaxAuthTries <span style=color:#bd93f9>3</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 最大并发未认证连接</span>
+</span></span><span style=display:flex><span>MaxStartups 10:30:60
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># === 会话安全 ===</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 客户端活动检测</span>
+</span></span><span style=display:flex><span>ClientAliveInterval <span style=color:#bd93f9>300</span>
+</span></span><span style=display:flex><span>ClientAliveCountMax <span style=color:#bd93f9>2</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 登录超时</span>
+</span></span><span style=display:flex><span>LoginGraceTime <span style=color:#bd93f9>60</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 禁用X11转发</span>
+</span></span><span style=display:flex><span>X11Forwarding no
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 禁用Agent转发</span>
+</span></span><span style=display:flex><span>AllowAgentForwarding no
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 禁用TCP转发（除非需要SSH隧道）</span>
+</span></span><span style=display:flex><span>AllowTcpForwarding no
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># === 加密算法 ===</span>
+</span></span><span style=display:flex><span>KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+</span></span><span style=display:flex><span>Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+</span></span><span style=display:flex><span>MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+</span></span><span style=display:flex><span>HostKeyAlgorithms ssh-ed25519,rsa-sha2-512,rsa-sha2-256
+</span></span></code></pre></div><h3 id=ssh密钥管理>SSH密钥管理</h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#6272a4># 生成Ed25519密钥（推荐）</span>
+</span></span><span style=display:flex><span>ssh-keygen -t ed25519 -C <span style=color:#f1fa8c>&#34;admin@server&#34;</span> -f ~/.ssh/id_ed25519
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 如需RSA密钥，至少4096位</span>
+</span></span><span style=display:flex><span>ssh-keygen -t rsa -b <span style=color:#bd93f9>4096</span> -C <span style=color:#f1fa8c>&#34;admin@server&#34;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 设置正确的权限</span>
+</span></span><span style=display:flex><span>chmod <span style=color:#bd93f9>700</span> ~/.ssh
+</span></span><span style=display:flex><span>chmod <span style=color:#bd93f9>600</span> ~/.ssh/id_ed25519
+</span></span><span style=display:flex><span>chmod <span style=color:#bd93f9>644</span> ~/.ssh/id_ed25519.pub
+</span></span><span style=display:flex><span>chmod <span style=color:#bd93f9>600</span> ~/.ssh/authorized_keys
+</span></span></code></pre></div><h3 id=ssh安全配置检查清单>SSH安全配置检查清单</h3><table><thead><tr><th>检查项</th><th>推荐值</th><th>说明</th></tr></thead><tbody><tr><td>Protocol</td><td>2</td><td>仅使用SSH v2</td></tr><tr><td>PermitRootLogin</td><td>no</td><td>禁止root直接登录</td></tr><tr><td>PasswordAuthentication</td><td>no</td><td>禁用密码登录</td></tr><tr><td>Port</td><td>非22</td><td>避开自动扫描</td></tr><tr><td>MaxAuthTries</td><td>3</td><td>限制认证尝试</td></tr><tr><td>ClientAliveInterval</td><td>300</td><td>5分钟超时检测</td></tr><tr><td>X11Forwarding</td><td>no</td><td>禁用图形转发</td></tr><tr><td>PermitEmptyPasswords</td><td>no</td><td>禁止空密码</td></tr></tbody></table><h2 id=入侵检测系统>入侵检测系统</h2><h3 id=aide高级入侵检测环境>AIDE（高级入侵检测环境）</h3><p>AIDE通过监控文件系统的完整性来检测入侵：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#6272a4># 安装AIDE</span>
+</span></span><span style=display:flex><span>sudo apt install aide -y
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 初始化数据库</span>
+</span></span><span style=display:flex><span>sudo aideinit
+</span></span><span style=display:flex><span>sudo cp /var/lib/aide/aide.db.new /var/lib/aide/aide.db
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 运行检查</span>
+</span></span><span style=display:flex><span>sudo aide --check
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 设置每日检查的定时任务</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> <span style=color:#f1fa8c>&#34;0 4 * * * root /usr/bin/aide --check | mail -s &#39;AIDE Report&#39; admin@example.com&#34;</span> | sudo tee /etc/cron.d/aide-check
+</span></span></code></pre></div><h3 id=ossec开源安全事件关联引擎>OSSEC（开源安全事件关联引擎）</h3><p>OSSEC是一个功能强大的主机入侵检测系统：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#6272a4># 安装OSSEC</span>
+</span></span><span style=display:flex><span>wget https://github.com/ossec/ossec-hids/archive/3.7.0.tar.gz
+</span></span><span style=display:flex><span>tar xzf 3.7.0.tar.gz
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>cd</span> ossec-hids-3.7.0
+</span></span><span style=display:flex><span>sudo ./install.sh
+</span></span><span style=display:flex><span><span style=color:#6272a4># 选择 &#34;local&#34; 安装模式</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 启动OSSEC</span>
+</span></span><span style=display:flex><span>sudo /var/ossec/bin/ossec-control start
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 检查状态</span>
+</span></span><span style=display:flex><span>sudo /var/ossec/bin/ossec-control status
+</span></span></code></pre></div><p>OSSEC配置关键监控项：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-xml data-lang=xml><span style=display:flex><span><span style=color:#6272a4>&lt;!-- /var/ossec/etc/ossec.conf --&gt;</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>&lt;ossec_config&gt;</span>
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>&lt;syscheck&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#6272a4>&lt;!-- 监控关键目录 --&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>&lt;directories</span> <span style=color:#50fa7b>check_all=</span><span style=color:#f1fa8c>&#34;yes&#34;</span><span style=color:#ff79c6>&gt;</span>/etc,/usr/bin,/usr/sbin<span style=color:#ff79c6>&lt;/directories&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>&lt;directories</span> <span style=color:#50fa7b>check_all=</span><span style=color:#f1fa8c>&#34;yes&#34;</span><span style=color:#ff79c6>&gt;</span>/bin,/sbin<span style=color:#ff79c6>&lt;/directories&gt;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#6272a4>&lt;!-- 忽略频繁变化的文件 --&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>&lt;ignore&gt;</span>/etc/mtab<span style=color:#ff79c6>&lt;/ignore&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>&lt;ignore&gt;</span>/etc/resolv.conf<span style=color:#ff79c6>&lt;/ignore&gt;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#6272a4>&lt;!-- 检查间隔（秒） --&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>&lt;frequency&gt;</span>7200<span style=color:#ff79c6>&lt;/frequency&gt;</span>
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>&lt;/syscheck&gt;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>&lt;rootcheck&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>&lt;rootkit_files&gt;</span>/var/ossec/etc/shared/rootkit_files.txt<span style=color:#ff79c6>&lt;/rootkit_files&gt;</span>
+</span></span><span style=display:flex><span>    <span style=color:#ff79c6>&lt;rootkit_trojans&gt;</span>/var/ossec/etc/shared/rootkit_trojans.txt<span style=color:#ff79c6>&lt;/rootkit_trojans&gt;</span>
+</span></span><span style=display:flex><span>  <span style=color:#ff79c6>&lt;/rootcheck&gt;</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>&lt;/ossec_config&gt;</span>
+</span></span></code></pre></div><h2 id=实时安全监控>实时安全监控</h2><h3 id=使用auditd监控系统调用>使用auditd监控系统调用</h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#6272a4># 安装auditd</span>
+</span></span><span style=display:flex><span>sudo apt install auditd audispd-plugins -y
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 监控规则 /etc/audit/rules.d/security.rules</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 监控用户认证相关文件</span>
+</span></span><span style=display:flex><span>-w /etc/passwd -p wa -k identity
+</span></span><span style=display:flex><span>-w /etc/group -p wa -k identity
+</span></span><span style=display:flex><span>-w /etc/shadow -p wa -k identity
+</span></span><span style=display:flex><span>-w /etc/sudoers -p wa -k actions
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 监控SSH配置</span>
+</span></span><span style=display:flex><span>-w /etc/ssh/sshd_config -p wa -k sshd_config
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 监控可执行文件权限变更</span>
+</span></span><span style=display:flex><span>-a always,exit -F <span style=color:#8be9fd;font-style:italic>arch</span><span style=color:#ff79c6>=</span>b64 -S chmod -S fchmod -S fchmodat -k perm_mod
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 监控网络连接</span>
+</span></span><span style=display:flex><span>-a always,exit -F <span style=color:#8be9fd;font-style:italic>arch</span><span style=color:#ff79c6>=</span>b64 -S connect -k network
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4># 重载规则</span>
+</span></span><span style=display:flex><span>sudo augenrules --load
+</span></span></code></pre></div><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#6272a4># 查看审计日志</span>
+</span></span><span style=display:flex><span>sudo ausearch -k identity --start today
+</span></span><span style=display:flex><span>sudo aureport --auth --start today
+</span></span></code></pre></div><h2 id=应急响应脚本>应急响应脚本</h2><p>当怀疑服务器被入侵时，可以运行以下检查脚本：</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#ff79c6>#!/bin/bash
+</span></span></span><span style=display:flex><span><span style=color:#6272a4># security-check.sh - 快速安全检查脚本</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> <span style=color:#f1fa8c>&#34;=== 最近登录的用户 ===&#34;</span>
+</span></span><span style=display:flex><span>last -n <span style=color:#bd93f9>20</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> -e <span style=color:#f1fa8c>&#34;\n=== 当前登录用户 ===&#34;</span>
+</span></span><span style=display:flex><span>who
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> -e <span style=color:#f1fa8c>&#34;\n=== 可疑的SUID文件 ===&#34;</span>
+</span></span><span style=display:flex><span>find / -perm -4000 -type f 2&gt;/dev/null
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> -e <span style=color:#f1fa8c>&#34;\n=== 异常的cron任务 ===&#34;</span>
+</span></span><span style=display:flex><span><span style=color:#ff79c6>for</span> user in <span style=color:#ff79c6>$(</span>cut -f1 -d: /etc/passwd<span style=color:#ff79c6>)</span>; <span style=color:#ff79c6>do</span>
+</span></span><span style=display:flex><span>    crontab -l -u <span style=color:#8be9fd;font-style:italic>$user</span> 2&gt;/dev/null
+</span></span><span style=display:flex><span><span style=color:#ff79c6>done</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> -e <span style=color:#f1fa8c>&#34;\n=== 异常的网络连接 ===&#34;</span>
+</span></span><span style=display:flex><span>ss -tlnp
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> -e <span style=color:#f1fa8c>&#34;\n=== 最近修改的系统文件 ===&#34;</span>
+</span></span><span style=display:flex><span>find /etc -mtime -1 -type f 2&gt;/dev/null
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>echo</span> -e <span style=color:#f1fa8c>&#34;\n=== 可疑进程 ===&#34;</span>
+</span></span><span style=display:flex><span>ps auxf | head -50
+</span></span></code></pre></div><p>更多关于日志分析的内容请参考<a href=/posts/fuwuqi-rizhi-shenji/>服务器日志审计</a>，完整的加固清单请参考<a href=/posts/fuwuqi-anquan-jiagu/>服务器安全加固清单</a>。</p><h2 id=总结>总结</h2><p>Linux服务器安全是一个系统工程，SSH加固只是第一步。结合入侵检测系统、实时监控和定期审计，才能构建完整的安全防线。记住，安全配置不是一劳永逸的，需要随着威胁形势的变化持续更新。</p></div><div class=post-tags><div class=post-tags-label>标签</div><div><a href=https://watchkernel.com/tags/linux%E5%AE%89%E5%85%A8/ class=badge>Linux安全</a>
+<a href=https://watchkernel.com/tags/ssh%E5%8A%A0%E5%9B%BA/ class=badge>SSH加固</a>
+<a href=https://watchkernel.com/tags/%E5%85%A5%E4%BE%B5%E6%A3%80%E6%B5%8B/ class=badge>入侵检测</a>
+<a href=https://watchkernel.com/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E5%85%A8/ class=badge>服务器安全</a></div></div></article><div class=related-posts><h3>&#9888; 相关文章推荐</h3><div class=related-list><div class=related-item><span class=related-date>01/09</span>
+<a href=https://watchkernel.com/posts/fuwuqi-anquan-jiagu/>服务器安全加固清单：20个必做的安全措施</a></div></div></div></div></main><footer class=site-footer><div class=footer-inner><div>&copy; 2026 安全前沿 &mdash; 网络安全资讯与科技前沿动态</div><div class=footer-security><span class=lock-icon>&#x1f512;</span>
+<span>安全连接 &#183; 保护您的数字世界</span></div></div></footer></body></html>
